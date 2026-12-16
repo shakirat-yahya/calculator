@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+       *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+       } 
+       
+       body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: san-serif;
+       }
+
+       .calculator{
+        background: #000000;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3)
+       }
+
+       .calculator{
+        width: 330px;
+       }
+
+       .display{
+        width: 100%;
+        height: 60px;
+        margin-bottom: 20px;
+        text-align: right;
+        padding: 15px;
+        font-size: 1.8rem;
+        border: none;
+        border-radius: 12px;
+        background: #2d2d3a;
+        color: #fff;
+        box-shadow: inset 0px 4px 8px rgba(0, 0, 0, 0.5);
+
+       }
+
+       .buttons{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+
+       }
+
+       button{
+        padding: 16px;
+        font-size: 1.3rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: #2d2d3a;
+        color: #ffff;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.25);
+
+       }
+
+       button:hover{
+        background: #3a3a4d;
+        transform: translateY(-2px);
+       }
+
+       button:active{
+        transform: scale(0.95);
+       }
+
+       .operator{
+        background: #f39c12;
+
+       }
+
+       .operator:hover{
+        background: #e67e22;
+       }
+
+       .clear{
+       background: #e74c3c; 
+       }
+
+       .clear:hover{
+        background: #c0392b;
+       }
+
+       .delete{
+         background: #e74c3c;
+       }
+
+       .delete:hover{
+         background: #c0392b;
+       }
+
+       .equals{
+        background: #27ae60;
+        grid-column: span 2;
+       }
+       .equals:hover{
+        background: #219150;
+       }
+    </style>
+
+</head>
+<body>
+   <div class="calculator">
+     <input type="text" class="display" id="result" disabled>
+     <div class="buttons">
+        <button class="clear">C</button>
+        <button class="delete">DEL</button>
+        <button>00</button>
+        <button>0</button>
+        <button class="operator">+</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">-</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">*</i></button>
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="operator">/</button>
+        <button>.</button>
+        <button class="equals">=</button>
+     </div>
+   </div> 
+   <script>
+   const buttonsEl = document.querySelectorAll("button");
+   
+   const inputFieldEl = document.getElementById("result");
+
+   for (let i = 0; i < buttonsEl.length; i++){
+      buttonsEl[i].addEventListener("click", ()=>{
+         const buttonValue = buttonsEl[i].textContent;
+         if (buttonValue === "C"){
+            clearResult ();
+         } else if(buttonValue === "="){
+            calculateResult();
+         } else if(buttonValue === "DEL") {
+            deleteLast(); 
+         }
+           else{ 
+            appendValue(buttonValue);
+         }
+
+      });
+   }
+
+   function clearResult(){
+      inputFieldEl.value = "";
+
+   }
+
+   function calculateResult(){
+      try {
+               inputFieldEl.value = eval(inputFieldEl.value);
+         
+      } catch {
+         
+      }
+
+   }
+
+   function appendValue(buttonValue){
+      inputFieldEl.value += buttonValue
+
+   }
+
+   function deleteLast() {
+      inputFieldEl.value = inputFieldEl.value.slice(0, -1);
+
+   }
+
+   </script>
+   
+</body>
+</html>
